@@ -1,0 +1,826 @@
+/* ==========================================================================
+   IPHONE 14 PRO - PREMIUM STYLING SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Phone Frame & Metal Color (Stainless Steel Deep Purple Theme) */
+  --c-h: 260;
+  --border-width: 4px;
+  --phone-radius: 56px;
+  
+  /* Screen Parameters */
+  --bezel-width: 14px;
+  --screen-radius: 46px;
+  
+  /* Wallpaper Base Hues (Deep Purple & Silver Cyan) */
+  --g-h: 275;
+  --g-hue-adjust: 45;
+  --g-hue-adjust-2: 60;
+  --g-lightness: 98%;
+
+  /* Fonts */
+  --font-family: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+
+  /* Dynamic Island Constants */
+  --di-width: 110px;
+  --di-height: 30px;
+  --di-radius: 20px;
+  --di-expanded-width: 320px;
+  --di-expanded-height: 180px;
+}
+
+/* Base Reset & Smooth Render */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  background: radial-gradient(circle at 50% 50%, #161420 0%, #08080c 100%);
+  font-family: var(--font-family);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   SCENE VIEW CONTROLLER
+   ========================================================================== */
+
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  perspective: 1200px;
+}
+
+/* ==========================================================================
+   STAINLESS STEEL PHONE CHASSIS
+   ========================================================================== */
+
+.phone {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background: #000;
+  border-radius: var(--phone-radius);
+  padding: var(--bezel-width);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  
+  /* Stainless steel frame shadows as specified */
+  box-shadow:
+    0 0 0.1em 0.25em hsl(var(--c-h), 20%, 25%),
+    0 0 0 var(--border-width) hsl(var(--c-h), 30%, 85%);
+}
+
+/* Outer chassis premium metallic bevel accent */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: calc(var(--phone-radius) + 5px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Internal dark display edge seal */
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--phone-radius) - 1px);
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ==========================================================================
+   PHYSICAL METALLIC HARDWARE BUTTONS
+   ========================================================================== */
+
+.buttons {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  z-index: -1;
+}
+
+.buttons--left {
+  left: -9px;
+  width: 9px;
+  top: 130px;
+  gap: 18px;
+}
+
+.buttons--right {
+  right: -9px;
+  width: 9px;
+  top: 195px;
+}
+
+/* Inset metallic shadows exactly as specified */
+.buttons .button {
+  width: 9px;
+  background: linear-gradient(to bottom, 
+    hsl(var(--c-h), 15%, 55%) 0%,
+    hsl(var(--c-h), 15%, 25%) 50%,
+    hsl(var(--c-h), 15%, 15%) 100%
+  );
+  border-radius: 3px 0 0 3px;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  box-shadow:
+    inset -0.15em 0 0.1em black,
+    inset 0 0 0.1em hsl(var(--c-h), 30%, 90%),
+    inset 0 0.2em 0.1em hsl(var(--c-h), 30%, 90%),
+    inset 0 -0.2em 0.1em hsl(var(--c-h), 30%, 90%),
+    inset -0.1em 0.333em 0.1em rgba(0, 0, 0, 0.5),
+    inset -0.1em -0.333em 0.1em rgba(0, 0, 0, 0.5);
+}
+
+.buttons--right .button {
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    inset 0.15em 0 0.1em black,
+    inset 0 0 0.1em hsl(var(--c-h), 30%, 90%),
+    inset 0 0.2em 0.1em hsl(var(--c-h), 30%, 90%),
+    inset 0 -0.2em 0.1em hsl(var(--c-h), 30%, 90%),
+    inset 0.1em 0.333em 0.1em rgba(0, 0, 0, 0.5),
+    inset 0.1em -0.333em 0.1em rgba(0, 0, 0, 0.5);
+}
+
+.button--mute {
+  height: 35px;
+}
+
+.button--vol-up,
+.button--vol-dn {
+  height: 62px;
+}
+
+.button--power {
+  height: 90px;
+}
+
+/* Button Micro-Press States */
+.buttons--left .button:active {
+  transform: translateX(1.5px);
+}
+
+.buttons--right .button:active {
+  transform: translateX(-1.5px);
+}
+
+/* ==========================================================================
+   SCREEN INNER ASSEMBLY
+   ========================================================================== */
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* Seamless bezel profile */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--screen-radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Glass Reflection Layer */
+.screen__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--screen-radius);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.01) 30%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.01) 70%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ==========================================================================
+   EXACT WALLPAPER RECREATION (Hourglass Lobes & Premium Motion)
+   ========================================================================== */
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000; /* Rich Pitch-Black Center */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Universal Section Lobes with Breathing / Apple-Motion Animations */
+.bg__section {
+  position: absolute;
+  width: 120%;
+  left: -10%;
+  background: #000;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Top Purple Dome */
+.bg__section--top {
+  top: -5%;
+  height: 52%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  border-bottom: 2px solid rgba(162, 79, 224, 0.55);
+  box-shadow: 0 5px 35px rgba(162, 79, 224, 0.25);
+  animation: apple-slow-breathing-top 24s ease-in-out infinite alternate;
+}
+
+/* Bottom Silvery Blue Dome */
+.bg__section--btm {
+  bottom: -5%;
+  height: 52%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-top: 2px solid rgba(140, 180, 220, 0.65);
+  box-shadow: 0 -5px 35px rgba(140, 180, 220, 0.25);
+  animation: apple-slow-breathing-btm 28s ease-in-out infinite alternate;
+}
+
+/* Radial Gradients exactly as specified */
+.bg .section:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(85% 125% at 50% 140%, black 66.6%, transparent),
+    radial-gradient(120% 120% at 50% 145%, hsl(calc(var(--g-h) - 45), 100%, 50%) 50%, transparent),
+    radial-gradient(150% 100% at 50% 80%, transparent 35%, hsl(calc(var(--g-h) + 50), 100%, 99%));
+}
+
+.bg .section:last-of-type:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(85% 125% at 50% 140%, black 66.6%, transparent),
+    radial-gradient(120% 120% at 50% 145%, hsl(calc(var(--g-h) - var(--g-hue-adjust-2, var(--g-hue-adjust, 0))), 100%, 50%) 50%, transparent),
+    radial-gradient(150% 100% at 50% 95%, transparent 15%, hsl(calc(var(--g-h) + 5), 100%, var(--g-lightness, 100%)));
+}
+
+/* Premium Apple Cinematic Slow Breathing Animations */
+@keyframes apple-slow-breathing-top {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.025) translateY(2px) rotate(0.5deg);
+  }
+  100% {
+    transform: scale(0.985) translateY(-2px) rotate(-0.5deg);
+  }
+}
+
+@keyframes apple-slow-breathing-btm {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.025) translateY(-2px) rotate(-0.5deg);
+  }
+  100% {
+    transform: scale(0.985) translateY(2px) rotate(0.5deg);
+  }
+}
+
+/* ==========================================================================
+   DYNAMIC ISLAND (Perfect Apple-like Pill Morphing)
+   ========================================================================== */
+
+.dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--di-width);
+  height: var(--di-height);
+  border-radius: var(--di-radius);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 6;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Hardware Pill State Internals */
+.dynamic-island__pill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.dynamic-island[aria-expanded="true"] .dynamic-island__pill {
+  opacity: 0;
+}
+
+/* Premium physical camera lens exactly as specified */
+.dynamic-island__camera, .camera {
+  position: absolute;
+  left: 12px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #040404;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+.dynamic-island__camera:before, .camera:before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(#6667ac, transparent 50%) no-repeat 33.3% 10%/75% 50%,
+    radial-gradient(#454680, transparent 50%) no-repeat 60% 85%/50% 50%;
+  opacity: 0.9;
+}
+
+.dynamic-island__camera-lens {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #01081a;
+  box-shadow: 0 0 1px #03325c;
+}
+
+/* Deep FaceID Sensor Details */
+.dynamic-island__faceid {
+  position: absolute;
+  right: 18px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #070707;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+.dynamic-island__faceid::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(4, 58, 122, 0.4);
+  box-shadow: 0 0 3px rgba(4, 58, 122, 0.8);
+}
+
+/* ==========================================================================
+   REDESIGNED APPLE MUSIC MINIMAL PLAYER
+   ========================================================================== */
+
+.dynamic-island[aria-expanded="true"] {
+  width: var(--di-expanded-width);
+  height: var(--di-expanded-height);
+  border-radius: 38px;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(28px);
+  padding: 16px 20px;
+  cursor: default;
+}
+
+.dynamic-island__player {
+  width: 100%;
+  height: 100%;
+  display: none;
+  grid-template-columns: 60px 1fr;
+  gap: 16px;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dynamic-island[aria-expanded="true"] .dynamic-island__player {
+  display: grid;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Compact Album Art Vinyl */
+.player__art-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--di-bg, rgba(0,0,0,0.96));
+  backdrop-filter: blur(28px);
+}
+
+/* Define island background variable for reuse */
+:root {
+  --di-bg: rgba(0, 0, 0, 0.96);
+}
+
+.player__art {
+  /* Scale to sqrt(2)≈1.415 so image corners always cover the container at every rotation angle */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  animation: spin 16s linear infinite;
+  animation-play-state: paused;
+  display: block;
+}
+
+.player__art.is-playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) scale(1.5); }
+  to   { transform: rotate(360deg) scale(1.5); }
+}
+
+/* Minimal Layout & Tiny Spacing */
+.player__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.player__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.player__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.player__title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
+}
+
+.player__artist {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
+}
+
+/* Active Live Audio Waveform */
+.player__waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  padding-top: 2px;
+}
+
+.player__waveform span {
+  width: 2px;
+  height: 100%;
+  background: #34c759; /* Apple Active Green */
+  border-radius: 1px;
+  animation: bounce 0.8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.player__waveform.is-playing span {
+  animation-play-state: running;
+}
+
+.player__waveform span:nth-child(1) { animation-duration: 0.6s; }
+.player__waveform span:nth-child(2) { animation-duration: 0.9s; }
+.player__waveform span:nth-child(3) { animation-duration: 0.7s; }
+.player__waveform span:nth-child(4) { animation-duration: 0.8s; }
+
+@keyframes bounce {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+/* Elegant Thin Scrubbing progress */
+.player__progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.player__progress-bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 1.5px;
+  cursor: pointer;
+}
+
+.player__progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #fff;
+  border-radius: 1.5px;
+  width: 0%;
+}
+
+.player__progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.player__progress-bar:hover .player__progress-thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.player__times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: monospace;
+}
+
+/* Tiny Apple-like controls */
+.player__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.player__btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.player__btn:active {
+  transform: scale(0.9);
+}
+
+.player__btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.player__btn--play svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Play/Pause States */
+.player__btn--play .icon-pause {
+  display: none;
+}
+
+.player__btn--play.playing .icon-play {
+  display: none;
+}
+
+.player__btn--play.playing .icon-pause {
+  display: block;
+}
+
+/* ==========================================================================
+   MINIMALIST PRESTIGE LOCK SCREEN
+   ========================================================================== */
+
+.lockscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 55px 24px 30px;
+  z-index: 2;
+}
+
+/* Hardware Status Bar */
+.status-bar {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  z-index: 5;
+}
+
+.status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-bar__network-type {
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.status-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.status-icon--battery {
+  width: 20px;
+  height: 10px;
+}
+
+/* Apple Aesthetic Clock (SF Pro / Inter Thinner weights) */
+.clock {
+  margin-top: 45px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clock__date {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.15);
+}
+
+.clock__time {
+  font-size: 80px;
+  font-weight: 200;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: #fff;
+  margin-top: 2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   LOCKSCREEN ACTION BUTTONS
+   ========================================================================== */
+
+.lockscreen__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 5px;
+  position: relative;
+}
+
+.action-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.action-btn:active {
+  transform: scale(1.35);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.action-btn.active {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.action-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sleek Apple Home Indicator Bar */
+.home-indicator {
+  width: 140px;
+  height: 5px;
+  background: #fff;
+  border-radius: 10px;
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SCALING FOR SMALLER DISPLAYS
+   ========================================================================== */
+
+@media (max-height: 900px) {
+  .phone {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-height: 800px) {
+  .phone {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-height: 700px) {
+  .phone {
+    transform: scale(0.68);
+  }
+}
+
+@media (max-width: 480px) {
+  .scene {
+    padding: 0;
+  }
+  .phone {
+    transform: scale(0.92);
+  }
+}
